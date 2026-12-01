@@ -17,6 +17,11 @@ function rememberCountry(iso3: string) {
   // code rather than anything worth protecting from script.
   const secure = window.location.protocol === 'https:' ? '; secure' : '';
   document.cookie = `gg_country=${iso3}; path=/; max-age=31536000; samesite=lax${secure}`;
+  // A full load, on purpose. The reader is already on `/`, and only a real
+  // request makes middleware re-read the cookie and rewrite to the new
+  // /home/<iso3> variant; router.push('/') would reuse the cached `/` it is
+  // already showing and leave the old country on screen.
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
   window.location.assign('/');
 }
 
